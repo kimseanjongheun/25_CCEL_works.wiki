@@ -1,65 +1,69 @@
-# 연구실 과제 (Laboratory Project)
+# AuNP/TiO₂ Modeling Workflow
 
-> 25년 4월 17일날 받은 과제들이다
+이 프로젝트는 Au 나노입자(AuNP)가 TiO₂ (101) 면 위에서 어떻게 작용할 수 있는지에 대한 계산화학 기반 모델링 작업 흐름입니다. 각 단계는 Notion 링크와 함께 설명되어 있습니다.
 
-## 완료된 과제
+---
 
-### [Bader Charge Analysis](링크-추가-필요)
-- 상태: ✅ 완료
+## 1. TiO₂ (101) Slab Modeling
 
-### [Density of State (d-band) analysis](링크-추가-필요)
-- 상태: ✅ 완료
+- 4층의 TiO₂ (101) slab을 구성하고, 넓은 표면적을 가진 모델을 생성하였습니다.
+- 생성된 slab에 대해 VASP를 이용해 에너지를 계산하였습니다.
 
-## 진행 중인 과제: AuNP/TiO2 modeling
+🔗 [1번 작업: TiO₂ slab modeling](https://www.notion.so/1-TiO2-slab-modeling-1e048b02168d80efb4cace10703a37e9?pvs=21)
 
-### 1. TiO2 (101) slab modeling
-- 4 layers, large area 모델링
-- VASP를 이용한 에너지 계산
-- [상세 정보](링크-추가-필요)
+---
 
-### 2. Au NP 13atoms candidates
-- 10개 미만의 후보군 생성
-- [상세 정보](링크-추가-필요)
+## 2. Au 나노입자 (13 atoms) 후보 생성
 
-### 3. 적절한 Au NP 선택 및 TiO2 위치 결정
-- 1번과 2번의 결과를 바탕으로 적절한 Au NP 선택
-- TiO2 위에 배치 (위치 결정 문제 존재)
-- VASP를 이용한 에너지 계산
-- [상세 정보](링크-추가-필요)
+- 13개의 Au 원자로 구성된 나노입자 모델을 여러 개 설계하였습니다 (10개 미만).
+- 각 구조는 나중에 TiO₂ 위에 얹기 위한 후보군입니다.
 
-### 4. Oxygen Vacancy (Ov) modeling
-- 위치 결정 문제 존재
-- [상세 정보](링크-추가-필요)
+🔗 [2번 작업: Au NP 13atoms candidates](https://www.notion.so/2-Au-NP-13atoms-candidates-less-than-10-candidates-1e748b02168d806f8445d234350b8cc5?pvs=21)
 
-### 5. Bader charge analysis
-- 가장 안정한 Ov 후보의 전자 구조 분석
-- [상세 정보](링크-추가-필요)
+---
 
-### 6. Density of States analysis of AuTiO2
-- [상세 정보](링크-추가-필요)
+## 3. Au NP on TiO₂ Slab
 
-### 7. Glycerol oxidation to formate
-- [상세 정보](링크-추가-필요)
+- 위 두 단계의 결과를 바탕으로 적절한 Au NP 구조를 선정하였습니다.
+- 선정된 Au NP를 TiO₂ slab 위에 배치하였으며, 배치 위치에 대한 결정 문제가 존재합니다.
+- 구조 최적화 및 에너지 계산은 VASP로 수행하였습니다.
 
-## 진행 기록
+🔗 [3번 작업: NP on Slab modeling](https://www.notion.so/3-NP-on-Slab-modeling-1e448b02168d8028aa0cfa8d6a8e94c8?pvs=21)
 
-- 계산해야할 과제가 총 3개이고, 그 중에서 구체적인 계산은 3, (1-1), {(1, 10 - 3)}인듯..
-- 우선 Directory Tree 부터 정리한 다음에 순서대로 계산을 돌리자
-- 일단 manually building Au NP까지는 얼추 했다. 이제 ase build로 nanoparticle을 만들 수 있는 지 찾아보자.
-- Au NP 결과가 나왔다.
-  1) ase build는 당연히 high symmetry 결과만 제공한다. 이에 대칭성이 가장 크고 작은 Ih와 D4h 2개를 vasp으로 최적화 한다.
-  2) 손으로 만든 건.. ase gui로 하나 만들자. 8개의 바나나 보트에서 tetrahedral에 가깝게 생성해나가면 될듯? 1개 만들자.
-  3) randomly gerenate & EMT geometric optimization 중에서 1개를 골라서 돌려보자
-- randomly_generated_ver_1 → 현재까지 가장 안정한 Au NP
-- week 8 results에 대한 ppt 제작을 시작했다. DOS 그래프와 결과 해석만 넣으면 된다.
-- week 8 results ppt 제작이 끝났다. 오늘은 5월 13일이다.
+---
 
-## 프로젝트 일정
+## 4. Oxygen Vacancy Modeling
 
-- 시작일: 2025년 4월 17일
-- 마감일: 진행 중
+- 산소 결손(Ov) 구조를 생성하였습니다.
+- 결손 위치의 선택이 중요한 결정 요소로 작용합니다.
 
-## 현재 상태
+🔗 [4번 작업: Oxygen Vacancy Modeling](https://www.notion.so/4-Oxygen-Vacancy-Modeling-1f248b02168d8023abaaef953c1216b7?pvs=21)
 
-- 진행 상태: 진행 중
-- 태그: 수업
+---
+
+## 5. Bader Charge Analysis
+
+- 가장 안정한 Ov 후보 구조에 대해 Bader 전하 분석을 수행하였습니다.
+- 이를 통해 전자 구조 및 국소 전하 이동을 분석하였습니다.
+
+🔗 [Bader Charge Analysis of the stable Ov candidate](https://www.notion.so/Bader-Charge-Analysis-of-the-stable-Ov-candidate-1f548b02168d804f9107fd0086ca801b?pvs=21)
+
+---
+
+## 6. Density of States (DOS) Analysis
+
+- 최종 AuNP/TiO₂ 구조의 전자 밀도 상태(DOS)를 계산하였습니다.
+- 결합 상태 및 금속/반도체 성질의 상호작용을 분석하였습니다.
+
+🔗 [Density of States analysis of AuTiO₂](https://www.notion.so/Density-of-States-analysis-of-AuTiO2-1fc48b02168d80709ffcd7ee442301b2?pvs=21)
+
+---
+
+## 7. Glycerol Oxidation Reaction (→ Formate)
+
+- 최종적으로 AuNP/TiO₂ 구조를 활용하여 글리세롤 산화를 통해 포름산(formate)으로 전환하는 반응 경로를 연구할 예정입니다.
+- 이 단계는 향후 계산 및 메커니즘 제안을 포함할 수 있습니다.
+
+---
+
+> 각 링크는 Notion 페이지로 연결되어 있으며, 자세한 모델링 조건과 계산 결과는 해당 페이지에서 확인하실 수 있습니다.
